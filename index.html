@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PearlsTouch | Mobile massage and beauty</title>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#f3f6f1;--fg:#20262a;--panel:#fff;--ivy:#23703a;--line:#c5d1c3;--on:#fff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#202529;--fg:#f4f0ea;--panel:#2a3035;--ivy:#6fce82;--line:#465148;--on:#12210f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#202529;--fg:#f4f0ea;--panel:#2a3035;--ivy:#6fce82;--line:#465148;--on:#12210f}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 17px/1.6 Jost,sans-serif}
+main,header,footer{max-width:46rem;margin:auto;padding:1.5rem}
+header{text-align:center}
+h1{font:400 clamp(3.5rem,15vw,6rem)/1.2 Parisienne,cursive;margin:1rem 0 0}
+h2{font-weight:400;color:var(--ivy);margin:3rem 0 1rem;border-bottom:1px solid var(--line)}
+h3{font-weight:600;font-size:1rem;margin:1.2rem 0 0}
+a{color:var(--ivy)}nav a{margin:0 .6rem;display:inline-block}
+ul.menu{list-style:none;padding:0}
+.menu li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px dotted var(--line)}
+label{display:block;margin-top:1rem;font-weight:400}
+input,select,textarea{width:100%;font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.55rem}
+input[type=checkbox]{width:auto;margin-right:.5rem}
+button{font:600 1rem Jost,sans-serif;background:var(--ivy);color:var(--on);border:0;border-radius:2rem;padding:.75rem 1.5rem;margin-top:1rem;cursor:pointer}
+:focus-visible{outline:3px solid var(--ivy);outline-offset:2px}
+#out{display:none;background:var(--panel);border:1px solid var(--ivy);padding:1rem;margin-top:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+<h1>PearlsTouch</h1>
+<p>Mobile massage and beauty treatments, by appointment. Adults 18+.</p>
+<nav><a href="#services">Services</a><a href="#book">Book</a><a href="#terms">Terms</a><a href="#support">Support</a></nav>
+</header>
+<main>
+<h2 id="services">Services</h2>
+<p>Each session is 60 minutes. Prices in AUD. Outcalls within the city add $50.</p>
+<ul class="menu" id="menu"></ul>
+
+<h2 id="book">Book a session</h2>
+<form id="f">
+<label>Service<select id="service" required></select></label>
+<label>Date<input type="date" id="date" required></label>
+<label>Preferred time<input type="time" id="time" required></label>
+<label>Your name<input id="name" required autocomplete="name"></label>
+<label>Phone or email<input id="contact" required></label>
+<label>Payment method<select id="pay"><option>Bank transfer</option><option>Cryptocurrency</option><option>PayPal</option><option>Prezzee e-gift card</option><option>Debit or credit card</option></select></label>
+<label><input type="checkbox" id="out50">Outcall within the city (+$50)</label>
+<label id="addrL" hidden>Outcall address<input id="addr" autocomplete="street-address"></label>
+<label><input type="checkbox" required>I am 18 or over and accept the terms and conditions.</label>
+<button>Prepare booking request</button>
+</form>
+<div id="out" role="status"></div>
+<p><a id="send" hidden>Email this request to PearlsTouch</a></p>
+
+<h2 id="terms">Terms and conditions</h2>
+<h3>Booking and payment</h3>
+<p>After selecting a booking date and time, you must pay a $125 booking fee by bank transfer, cryptocurrency, PayPal, Prezzee e-gift card or card. It comes off your total. A booking is confirmed only once PearlsTouch has received payment and confirmed your time.</p>
+<h3>Missed bookings and refunds</h3>
+<p>If you fail to attend at your selected date and time, you will be refunded 65% of the amount you paid ($81.25 of a $125 booking fee). If PearlsTouch cancels, you receive a full refund.</p>
+<h3>Respect and boundaries</h3>
+<p>All boundaries must be respected. Services are strictly professional and limited to the treatment booked. Sexual requests or contact, harassment and abusive language end the session immediately.</p>
+<h3>Feedback and complaints</h3>
+<p>Please raise any concern privately with customer support so we can put it right. Abusive or harassing comments are not accepted.</p>
+<h3>Preparation and recording</h3>
+<p>Please shower before your session. Recording or filming during sessions is prohibited.</p>
+<h3>Privacy</h3>
+<p>We may verify your details before confirming. We do not share client information, except where the law requires it.</p>
+<p>Nothing in these terms limits your rights under the Australian Consumer Law.</p>
+
+<h2 id="support">Customer support</h2>
+<p id="who"></p>
+<label>Your question<textarea id="msg" rows="4"></textarea></label>
+<p><a id="ask">Email your question</a></p>
+</main>
+<footer>© PearlsTouch</footer>
+<script>
+const EMAIL="pearlstouch9@gmail.com", TELEGRAM="an_dreaprv";
+const S=[["Oasis aloe body wrap",180],["Keratin permanent straightener",185],["Energy healing session",190],["Aromatherapy massage",195],["Deep tissue massage",200],["Swedish massage",200]];
+const $=id=>document.getElementById(id);
+S.forEach(([n,p],i)=>{$("menu").insertAdjacentHTML("beforeend",`<li><span>${n}</span><span>$${p}</span></li>`);$("service").add(new Option(`${n} ($${p})`,i))});
+const d=new Date();$("date").min=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$("out50").onchange=e=>{$("addrL").hidden=!e.target.checked;$("addr").required=e.target.checked};
+const mail=(s,b)=>`mailto:${EMAIL}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
+$("f").onsubmit=e=>{e.preventDefault();
+const [n,p]=S[$("service").value],o=$("out50").checked,total=p+(o?50:0);
+const t=`Booking request (not yet confirmed)
+Service: ${n}
+Date and time: ${$("date").value} at ${$("time").value}
+Name: ${$("name").value}
+Contact: ${$("contact").value}
+${o?"Outcall to: "+$("addr").value:"No outcall"}
+Payment method: ${$("pay").value}
+Total: $${total}
+Booking fee due now: $125
+Balance later: $${total-125}`;
+$("out").textContent=t+"\n\nEmail this to us. We will reply with payment details.";$("out").style.display="block";
+$("send").href=mail("Booking request",t);$("send").hidden=false};
+$("who").innerHTML=`Email <a href="mailto:${EMAIL}">${EMAIL}</a> or message us on Telegram at <a href="https://t.me/${TELEGRAM}" target="_blank" rel="noopener">@${TELEGRAM}</a>.`;
+const ask=()=>$("ask").href=mail("Support question",$("msg").value);$("msg").oninput=ask;ask();
+</script>
+</body>
+</html>
